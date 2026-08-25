@@ -18,8 +18,8 @@ const Campus = () => {
       </div>
       
       {/* Updated button to match the luxury outline style from the image */}
-      <button className='btn-outline-gold-menu' onClick={() => navigate('/explore-more')}>
-        SEE THE FULL MENU
+      <button className='btn-outline-gold-menu' onClick={() => navigate('/explore-gallery')}>
+        EXPLORE OUR GALLERY
       </button>
     </div>
   )

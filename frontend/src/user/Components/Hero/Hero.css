@@ -102,7 +102,7 @@
     margin-bottom: 45px;
 }
 
-.btn-gold {
+.btn-outline-gold-menu {
     background: #f9a200;
     color: #000;
     font-family: 'Cinzel', serif;
@@ -116,13 +116,13 @@
     transition: all 0.3s ease;
 }
 
-.btn-gold:hover {
+.btn-outline-gold-menu:hover {
     background-color: transparent;
     color: #f9a200;
     border-color: #f9a200;
 }
 
-.btn-outline-gold {
+.hero-btn-outline-gold {
     background: transparent;
     color: #f9a200;
     font-family: 'Cinzel', serif;
@@ -131,15 +131,15 @@
     letter-spacing: 2px;
     padding: 16px 36px;
     border-radius: 2px;
-    border: 1px solid rgba(243, 188, 105, 0.5);
+    border: 1px solid #ffb347;
     cursor: pointer;
     transition: all 0.3s ease;
 }
 
-.btn-outline-gold:hover {
-    color: #000;
+.hero-btn-outline-gold:hover {
+    background-color: #f9a200;
+    color: #fff;
     border-color: #f9a200;
-    background: #f9a200;
 }
 
 .scroll-indicator {

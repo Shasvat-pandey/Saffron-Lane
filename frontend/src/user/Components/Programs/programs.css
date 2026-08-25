@@ -41,16 +41,6 @@
     border-bottom: 1px solid rgba(201, 147, 59, 0.15); /* Separator line */
 }
 
-.step-number {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    color: #c9933b; /* Antique gold */
-    font-family: 'Cinzel', serif;
-    font-size: 11px;
-    letter-spacing: 1px;
-}
-
 .card-content {
     padding: 30px 25px;
     display: flex;

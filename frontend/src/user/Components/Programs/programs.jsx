@@ -11,7 +11,6 @@ const Programs = () => {
       {/* Card 1 */}
       <div className="program-card">
         <div className="img-container">
-          <span className="step-number">01</span>
           <img src={program_1} alt="The Royal Thali" />
         </div>
         <div className="card-content">
@@ -26,7 +25,6 @@ const Programs = () => {
       {/* Card 2 */}
       <div className="program-card">
         <div className="img-container">
-          <span className="step-number">02</span>
           <img src={program_2} alt="The Spice Route" />
         </div>
         <div className="card-content">
@@ -41,7 +39,6 @@ const Programs = () => {
       {/* Card 3 */}
       <div className="program-card">
         <div className="img-container">
-          <span className="step-number">03</span>
           <img src={program_3} alt="The Kesar Room" />
         </div>
         <div className="card-content">

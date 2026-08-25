@@ -28,8 +28,8 @@ const Contact = () => {
       <div className="res-default-view">
         <div className="res-actions">
           {/* We swapped navigate() for handleProtectedNavigation() here */}
-          <button className="btn-gold" onClick={() => handleProtectedNavigation('/reservation')}>RESERVE A TABLE</button>
-          <button className="btn-outline-gold" onClick={() => handleProtectedNavigation('/write-to-us')}>WRITE TO US</button>
+          <button className="reserv-btn-outline-gold-menu" onClick={() => handleProtectedNavigation('/reservation')}>RESERVE A TABLE</button>
+          <button className="reserv-btn-outline-gold" onClick={() => handleProtectedNavigation('/write-to-us')}>WRITE TO US</button>
         </div>
 
         <hr className="res-divider" />

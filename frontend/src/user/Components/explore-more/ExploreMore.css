@@ -193,6 +193,28 @@
     gap: 20px;
 }
 
+
+.exp-btn-outline-gold {
+    background: transparent;
+    color: #f9a200;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 16px 36px;
+    border-radius: 2px;
+    border: 1px solid #ffb347;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.exp-btn-outline-gold:hover {
+    background-color: #f9a200;
+    color: #fff;
+    border-color: #f9a200;
+}
+
+
 /* ---------------- Media Queries ---------------- */
 @media (max-width: 900px) {
     .menu-title {

@@ -1,0 +1,166 @@
+/* src/user/Components/explore-gallery/ExploreGallery.css */
+
+.sg-page-wrapper {
+    background: linear-gradient(180deg, #0a0704 0%, #110b06 100%);
+    min-height: 100vh;
+    padding: 100px 20px 60px 20px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #f7f3ed;
+}
+
+/* ---------------- Hero Section ---------------- */
+.sg-hero-section {
+    text-align: center;
+    margin-bottom: 80px;
+    margin-top: 40px;
+}
+
+.sg-subtitle {
+    font-family: 'Cinzel', serif;
+    color: #c9933b;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.sg-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 0 0 30px 0;
+    color: #f7f3ed;
+}
+
+.sg-title-gold {
+    font-style: italic;
+    color: #f9a200;
+}
+
+.sg-description {
+    color: #a09d98;
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ---------------- Masonry Grid ---------------- */
+.sg-grid-container {
+    display: flex;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.sg-grid-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1; /* Makes all 3 columns equal width */
+}
+
+.sg-grid-column img {
+    width: 100%;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    transition: transform 0.4s ease;
+}
+
+.sg-grid-column img:hover {
+    transform: scale(1.02);
+}
+
+/* Adjusting heights to create the exact masonry effect from the image */
+.sg-img-tall {
+    height: 450px;
+}
+
+.sg-img-short {
+    height: 280px;
+}
+
+/* ---------------- CTA Section ---------------- */
+.sg-cta-section {
+    text-align: center;
+    max-width: 800px;
+    margin: 100px auto 40px auto;
+}
+
+.sg-cta-divider {
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, rgba(201, 147, 59, 0), rgba(201, 147, 59, 0.4), rgba(201, 147, 59, 0));
+    margin: 0 auto 40px auto;
+}
+
+.sg-cta-text {
+    color: #a09d98;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 20px auto 40px auto;
+}
+
+.sg-btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Specific Buttons for the Gallery Page */
+.sg-btn-gold,
+.sg-btn-outline {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 15px 35px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sg-btn-gold {
+    background-color: #f9a200;
+    color: #0f0a06;
+    border: 1px solid #f9a200;
+}
+
+.sg-btn-gold:hover {
+    background-color: #e09200;
+}
+
+.sg-btn-outline {
+    background-color: transparent;
+    color: #f9a200;
+    border: 1px solid rgba(201, 147, 59, 0.4);
+}
+
+.sg-btn-outline:hover {
+    border-color: #f9a200;
+}
+
+/* ---------------- Media Queries ---------------- */
+@media (max-width: 900px) {
+    .sg-title {
+        font-size: 52px;
+    }
+    .sg-grid-container {
+        flex-direction: column;
+    }
+    .sg-img-tall, .sg-img-short {
+        height: auto;
+        aspect-ratio: 4/3; /* Uniform blocks on mobile */
+    }
+    .sg-btn-group {
+        flex-direction: column;
+        align-items: center;
+    }
+    .sg-btn-gold, .sg-btn-outline {
+        width: 100%;
+        max-width: 300px;
+    }
+}
