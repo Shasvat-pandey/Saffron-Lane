@@ -88,33 +88,59 @@
 
 /* Dashboard Tables */
 .admin-table-container {
-    margin-top: 30px;
-    overflow-x: auto;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(201, 147, 59, 0.12);
-    border-radius: 20px;
-    padding: 20px;
+    margin-top: 20px;
+    overflow-x: auto; /* This creates the horizontal scroll on mobile */
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling for iPhones */
+    background-color: transparent;
+    border: 1px solid rgba(201, 147, 59, 0.2);
+    padding: 30px 25px;
 }
 
 .admin-table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 680px;
+    min-width: 550px; /* Reduced from 680px so it fits tablets better */
 }
 
 .admin-table th,
 .admin-table td {
+    font-family: 'Cinzel', serif;
     padding: 16px 18px;
     text-align: left;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     color: #f7f3ed;
     font-size: 12px;
+    white-space: nowrap; /* Forces text to stay in one line while scrolling */
 }
 
 .admin-table th {
-    color: #a09d98;
+    color: #f9a200;
     letter-spacing: 1px;
     text-transform: uppercase;
+}
+
+/* Dashboard Media Queries */
+@media (max-width: 1100px) {
+    .admin-grid-new {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-grid-new {
+        grid-template-columns: 1fr;
+    }
+    .admin-title-new {
+        font-size: 42px;
+    }
+    .admin-table-container {
+        padding: 15px 10px; /* Reduces padding on small screens to maximize space */
+    }
+    .admin-table th,
+    .admin-table td {
+        padding: 12px 10px;
+        font-size: 11px;
+    }
 }
 
 /* Dashboard Media Queries */

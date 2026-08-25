@@ -2,7 +2,9 @@
 
 .admin-container {
     display: flex;
-    min-height: 100vh;
+    height: 100vh; /* STRICTLY height, NOT min-height */
+    width: 100vw; /* Locks it to the screen width */
+    overflow: hidden; /* Stops the outer page from scrolling */
     background-color: #0a0704;
     color: #f7f3ed;
     font-family: 'Plus Jakarta Sans', sans-serif;
@@ -105,6 +107,15 @@
 .btn-outline-gold:hover {
     background: rgba(201, 147, 59, 0.12);
 }
+
+.signout-btn-gold {
+    color: #f9a200;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
 
 /* Sidebar Media Queries */
 @media (max-width: 900px) {

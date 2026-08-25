@@ -1,0 +1,325 @@
+/* src/admin/Components/MenuManager/MenuManager.css */
+
+.menu-manager-container {
+    width: 100%;
+}
+
+/* ---------------- Filter Tabs ---------------- */
+.menu-filter-tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.menu-tab-btn {
+    background: transparent;
+    border: 1px solid rgba(201, 147, 59, 0.15);
+    color: #a09d98;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 12px 20px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.menu-tab-btn:hover {
+    border-color: rgba(201, 147, 59, 0.4);
+    color: #c9933b;
+}
+
+.menu-tab-btn.active {
+    border-color: #c9933b;
+    color: #c9933b;
+}
+
+/* ---------------- Menu List View ---------------- */
+.menu-category-section {
+    margin-bottom: 50px;
+}
+
+.menu-category-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: #f9a200;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.menu-items-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transition: opacity 0.3s ease;
+}
+
+.item-hidden {
+    opacity: 0.4;
+}
+
+.item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: #f7f3ed;
+    margin: 0;
+    font-weight: 500;
+}
+
+.item-note {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: #a09d98;
+    margin: 0;
+}
+
+.item-controls {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.item-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: #f9a200;
+    font-weight: 600;
+}
+
+.item-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn {
+    background: transparent;
+    border: 1px solid rgba(201, 147, 59, 0.15);
+    color: #857f78;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    padding: 8px 16px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+    border-color: rgba(201, 147, 59, 0.4);
+    color: #a09d98;
+}
+
+.btn-delete {
+    border-color: rgba(220, 53, 69, 0.3);
+    color: #c93b3b;
+}
+
+.btn-delete:hover {
+    border-color: rgba(220, 53, 69, 0.8);
+    color: #dc3545;
+}
+
+/* ---------------- Popup Modal Styling ---------------- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(10, 7, 4, 0.85);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.modal-content {
+    background-color: #0f0a06;
+    border: 1px solid rgba(201, 147, 59, 0.3);
+    padding: 40px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.btn-outline-gold-menu {
+    background: #f9a200;
+    color: #000;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 16px 36px;
+    border-radius: 2px;
+    border: 1px solid #ffb347;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-gold-menu:hover {
+    background-color: transparent;
+    color: #f9a200;
+    border-color: #f9a200;
+}
+
+.edit-group {
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.edit-group label {
+    font-family: 'Cinzel', serif;
+    color: #a09d98;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.edit-group input,
+.edit-group select {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(201, 147, 59, 0.2);
+    color: #f7f3ed;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    padding: 10px 0;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.edit-group input:focus,
+.edit-group select:focus {
+    border-bottom: 1px solid #f9a200;
+}
+
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper::after {
+    content: '▼';
+    font-size: 10px;
+    color: #f7f3ed;
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.edit-group select {
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+.edit-group select option {
+    background-color: #0f0a06;
+    color: #f7f3ed;
+}
+
+.edit-row {
+    display: flex;
+    gap: 30px;
+}
+
+.edit-row .edit-group {
+    flex: 1;
+}
+
+.edit-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn-save-dish,
+.btn-cancel-dish {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 15px 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-save-dish {
+    background-color: #f9a200;
+    color: #0f0a06;
+    border: 1px solid #f9a200;
+}
+
+.btn-save-dish:hover {
+    background-color: #e09200;
+}
+
+.btn-cancel-dish {
+    background-color: transparent;
+    color: #f9a200;
+    border: 1px solid rgba(201, 147, 59, 0.4);
+}
+
+.btn-cancel-dish:hover {
+    border-color: #f9a200;
+}
+
+.menu-btn-gold {
+    background: transparent;
+    text-align: center;
+    color: #f9a200;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 16px 36px;
+    border-radius: 2px;
+    border: 1px solid #ffb347;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 25px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .menu-item-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .item-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .edit-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    .modal-content {
+        width: 90%;
+        padding: 30px 20px;
+    }
+}

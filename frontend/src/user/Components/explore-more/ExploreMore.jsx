@@ -1,44 +1,47 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import './ExploreMore.css'
 
 // Import the main hero image used on your home page here:
-import hero_img from '../../assets/hero.jpg' // <-- Change '.png' to '.jpg' if your hero image is a JPG
-
-// Sample Menu Data matching the image
-const menuData = {
-  STARTERS: [
-    { title: "Saffron Paneer Tikka", desc: "cold-smoked, kesar cream, mint", price: "₹160" },
-    { title: "Heirloom Tomato & Burrata", desc: "basil oil, aged balsamic", price: "₹180" },
-    { title: "Charred Cauliflower", desc: "smoked paprika, tahini, pomegranate", price: "₹150" },
-    { title: "Truffle Mushroom Galette", desc: "wild porcini, gruyère, thyme", price: "₹170" },
-    { title: "Beetroot Carpaccio", desc: "goat curd, walnut, orange dust", price: "₹160" },
-    { title: "Corn & Truffle Kachori", desc: "gold leaf, tamarind pearls", price: "₹140" }
-  ],
-  MAINS: [
-    { title: "Smoked Dal Makhani", desc: "24-hour slow cooked, activated charcoal smoke", price: "₹220" },
-    { title: "Wild Mushroom Risotto", desc: "carnaroli, truffle butter, parmesan crisp", price: "₹260" },
-    { title: "Kashmiri Dum Aloo", desc: "baby potatoes, fennel, ginger, saffron gravy", price: "₹240" },
-    { title: "Artichoke Hearts Barigoule", desc: "white wine, root vegetables, soft herbs", price: "₹250" }
-  ],
-  DESSERTS: [
-    { title: "Gold-Leaf Gulab Jamun", desc: "pistachio core, cardamom syrup", price: "₹120" },
-    { title: "Saffron Tres Leches", desc: "milk sponge, saffron milk, toasted almonds", price: "₹140" }
-  ],
-  "TEA & ELIXIRS": [
-    { title: "Himalayan Pink Tea", desc: "sea salt, crushed almonds, star anise", price: "₹80" },
-    { title: "Golden Turmeric Elixir", desc: "fresh turmeric, black pepper, oat milk", price: "₹70" }
-  ]
-};
+import hero_img from '../../assets/hero.jpg'
 
 const ExploreMore = () => {
   const navigate = useNavigate();
-  const [activeCategory, setActiveCategory] = useState('STARTERS');
+  
+  // 1. Set up state for live database items
+  const [activeCategory, setActiveCategory] = useState('Starters');
+  const [menuItems, setMenuItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  // Exact categories matching your backend Mongoose schema
+  const categories = ['Starters', 'Mains', 'Desserts', 'Tea & Elixirs'];
+
+  // 2. Fetch the live menu data when the page loads
+  useEffect(() => {
+    const fetchMenu = async () => {
+      try {
+        const response = await fetch('http://localhost:5000/api/menu');
+        const data = await response.json();
+        setMenuItems(data);
+        setLoading(false);
+      } catch (error) {
+        console.error("Failed to fetch menu:", error);
+        setLoading(false);
+      }
+    };
+
+    fetchMenu();
+  }, []);
+
+  // 3. Filter items by active tab, filter out hidden items, and sort by order
+  const displayedItems = menuItems
+    .filter(item => item.category === activeCategory && !item.isHidden)
+    .sort((a, b) => a.order - b.order);
 
   return (
     <div className="menu-page">
       
-      {/* ---------------- Hero Section (Now using the home page hero image) ---------------- */}
+      {/* ---------------- Hero Section ---------------- */}
       <div className="menu-hero" style={{ backgroundImage: `linear-gradient(to bottom, rgba(10, 7, 4, 0.8), rgba(15, 10, 6, 1)), url(${hero_img})` }}>
         <span className="menu-subtitle">THE MENU</span>
         <h1 className="menu-title">
@@ -47,18 +50,19 @@ const ExploreMore = () => {
         </h1>
         <p className="menu-hero-desc">
           A pure-vegetarian tasting menu, drawn from the day's market and<br/>
-          the season's mood. Prices in euros.
+          the season's mood.
         </p>
       </div>
 
       {/* ---------------- Category Navigation ---------------- */}
       <div className="menu-nav-container">
         <ul className="menu-categories">
-          {Object.keys(menuData).map((category) => (
+          {categories.map((category) => (
             <li 
               key={category} 
               className={activeCategory === category ? 'active' : ''}
               onClick={() => setActiveCategory(category)}
+              style={{ textTransform: 'uppercase' }}
             >
               {category}
             </li>
@@ -69,24 +73,36 @@ const ExploreMore = () => {
       {/* ---------------- Menu Items Section ---------------- */}
       <div className="menu-content-container">
         <p className="menu-category-desc">
-          {activeCategory === 'STARTERS' && "Small plates to open the evening — quick fire, cold smoke, garden herbs."}
-          {activeCategory === 'MAINS' && "The heart of the table — slow-cooked, deeply spiced, and satisfying."}
-          {activeCategory === 'DESSERTS' && "A sweet conclusion — delicate, floral, and touched with gold."}
-          {activeCategory === 'TEA & ELIXIRS' && "Warm comfort — rare leaves and botanical infusions."}
+          {activeCategory === 'Starters' && "Small plates to open the evening — quick fire, cold smoke, garden herbs."}
+          {activeCategory === 'Mains' && "The heart of the table — slow-cooked, deeply spiced, and satisfying."}
+          {activeCategory === 'Desserts' && "A sweet conclusion — delicate, floral, and touched with gold."}
+          {activeCategory === 'Tea & Elixirs' && "Warm comfort — rare leaves and botanical infusions."}
         </p>
 
-        <div className="menu-grid">
-          {menuData[activeCategory].map((item, index) => (
-            <div className="menu-item" key={index}>
-              <div className="menu-item-header">
-                <h3 className="menu-item-title">{item.title}</h3>
-                <div className="menu-item-dots"></div>
-                <span className="menu-item-price">{item.price}</span>
-              </div>
-              <p className="menu-item-desc">{item.desc}</p>
-            </div>
-          ))}
-        </div>
+        {loading ? (
+          <div style={{ textAlign: 'center', color: '#c9933b', padding: '40px' }}>
+            Curating today's offerings...
+          </div>
+        ) : (
+          <div className="menu-grid">
+            {displayedItems.length === 0 ? (
+              <div style={{ color: '#a09d98', fontStyle: 'italic' }}>No offerings available in this category today.</div>
+            ) : (
+              displayedItems.map((item) => (
+                <div className="menu-item" key={item._id}>
+                  <div className="menu-item-header">
+                    {/* Mapped from database 'name' and 'price' */}
+                    <h3 className="menu-item-title">{item.name}</h3>
+                    <div className="menu-item-dots"></div>
+                    <span className="menu-item-price">₹{item.price}</span>
+                  </div>
+                  {/* Mapped from database 'note' */}
+                  <p className="menu-item-desc">{item.note}</p>
+                </div>
+              ))
+            )}
+          </div>
+        )}
       </div>
 
       {/* ---------------- Dietary & Action Section ---------------- */}
@@ -98,8 +114,8 @@ const ExploreMore = () => {
           we'll write the evening for you.
         </p>
         <div className="menu-actions">
-          <button className="btn-gold" onClick={() => navigate('/reservation')}>RESERVE A TABLE</button>
-          <button className="btn-outline-gold" onClick={() => navigate('/')}>BACK HOME</button>
+          <button className="btn-outline-gold-menu" onClick={() => navigate('/reservation')}>RESERVE A TABLE</button>
+          <button className="exp-btn-outline-gold" onClick={() => navigate('/')}>BACK HOME</button>
         </div>
       </div>
 

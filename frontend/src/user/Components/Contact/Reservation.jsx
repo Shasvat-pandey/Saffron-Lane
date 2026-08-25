@@ -5,16 +5,50 @@ import './Reservation.css'
 const Reservation = () => {
   const navigate = useNavigate();
   const [result, setResult] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const today = new Date().toISOString().split('T')[0];
 
   const onSubmit = async (event) => {
     event.preventDefault();
-    setResult("Processing reservation...");
-    // Add your booking submission logic here
-    setTimeout(() => {
-        setResult("Table Reserved Successfully!");
-        event.target.reset();
-    }, 1500);
+    setIsSubmitting(true);
+    setResult("Securing your table...");
+
+    // 1. Gather all the data from the form inputs
+    const formData = new FormData(event.target);
+    
+    // 2. Format it to exactly match your Mongoose Schema
+    const reservationData = {
+      name: formData.get('name'),
+      phone: formData.get('phone'),
+      email: formData.get('email'),
+      date: formData.get('date'),
+      time: formData.get('time'),
+      guests: Number(formData.get('guests')), // Ensure this is a number
+      specialRequests: formData.get('notes')  // Map 'notes' to 'specialRequests'
+    };
+
+    // 3. Send it to the Express backend
+    try {
+      const response = await fetch('http://localhost:5000/api/reservations', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(reservationData)
+      });
+
+      if (response.ok) {
+        setResult("Table Reserved Successfully! We look forward to hosting you.");
+        event.target.reset(); // Clear the form
+      } else {
+        setResult("There was an issue securing your table. Please try again.");
+      }
+    } catch (error) {
+      console.error("Booking error:", error);
+      setResult("Network error. Please check your connection and try again.");
+    } finally {
+      setIsSubmitting(false); // Re-enable the submit button
+    }
   };
 
   return (
@@ -45,7 +79,7 @@ const Reservation = () => {
             <div className="form-row">
               <div className="form-group">
                 <label>DATE</label>
-                <input type="date" name="date" required />
+                <input type="date" name="date" required min={today} />
               </div>
               <div className="form-group">
                 <label>TIME</label>
@@ -75,10 +109,22 @@ const Reservation = () => {
             </div>
 
             <div className="form-actions">
-              <button type="submit" className="btn-gold">RESERVE MY TABLE</button>
-              <button type="button" className="btn-outline-gold" onClick={() => navigate(-1)}>BACK</button>
+              <button type="submit" className="reserv-btn-outline-gold-menu" disabled={isSubmitting}>
+                {isSubmitting ? 'PROCESSING...' : 'RESERVE MY TABLE'}
+              </button>
+              <button type="button" className="reserv-btn-outline-gold-menu" onClick={() => navigate(-1)}>BACK</button>
             </div>
-            <span className="form-result">{result}</span>
+            
+            {/* Added dynamic color changing for success/error states */}
+            <span className="form-result" style={{ 
+              color: result.includes('Successfully') ? '#2ecc71' : 
+                     result.includes('error') || result.includes('issue') ? '#ff4d4d' : '#f9a200',
+              display: 'block', 
+              marginTop: '15px', 
+              textAlign: 'center' 
+            }}>
+              {result}
+            </span>
           </form>
         </div>
       </div>

@@ -18,6 +18,7 @@ import WriteToUs from './user/Components/Contact/writetous.jsx'
 import Auth from './user/Components/Auth/Auth'
 import Profile from './user/Components/Auth/Profile'
 import ScrollToTop from './user/Components/ScrollToTop.jsx'
+import ExploreGallery from './user/Components/ExploreGallery/ExploreGallery.jsx'
 
 // Admin components
 import AdminLayout from './admin/Components/AdminLayout/AdminLayout.jsx'
@@ -25,6 +26,8 @@ import Dashboard from './admin/Components/Dashboard/Dashboard.jsx'
 import Reservations from './admin/Components/Reservations/Reservations.jsx'
 import MenuManager from './admin/Components/MenuManager/MenuManager.jsx'
 import Settings from './admin/Components/Settings/Settings.jsx'
+import AdminLogin from './admin/Components/AdminLogin/AdminLogin.jsx'
+import AdminProtectedRoute from './admin/Components/AdminProtectedRoute.jsx'
 
 // Global Layout Wrapper
 const Layout = ({ children }) => (
@@ -84,14 +87,20 @@ const App = () => {
         <Route path="/contact" element={<Layout><WriteToUs /></Layout>} />
         <Route path="/auth" element={<Layout><Auth /></Layout>} />
         <Route path="/profile" element={<Layout><Profile /></Layout>} />
-
+        <Route path="/explore-gallery" element={<Layout><ExploreGallery /></Layout>} />
         {/* Admin mounted under /admin-xyz */}
-        <Route path="/admin-xyz" element={<AdminLayout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="dashboard" element={<Dashboard />} />
-          <Route path="reservations" element={<Reservations />} />
-          <Route path="menu" element={<MenuManager />} />
-          <Route path="settings" element={<Settings />} />
+        {/* --- UNPROTECTED ADMIN LOGIN --- */}
+        <Route path="/admin-xyz/login" element={<AdminLogin />} />
+
+        {/* --- PROTECTED ADMIN ROUTES --- */}
+        <Route element={<AdminProtectedRoute />}>
+          <Route path="/admin-xyz" element={<AdminLayout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="dashboard" element={<Dashboard />} />
+            <Route path="reservations" element={<Reservations />} />
+            <Route path="menu" element={<MenuManager />} />
+            <Route path="settings" element={<Settings />} />
+          </Route>
         </Route>
       </Routes>
     </Router>

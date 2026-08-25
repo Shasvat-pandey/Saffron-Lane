@@ -1,0 +1,28 @@
+/* src/admin/Components/AdminLogin.css */
+
+.admin-login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #0a0704;
+    background-image: radial-gradient(circle at center, #110b06 0%, #0a0704 100%);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.admin-login-box {
+    background-color: transparent;
+    border: 1px solid rgba(201, 147, 59, 0.2);
+    padding: 50px 40px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.admin-error-text {
+    color: #dc3545;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    text-align: center;
+    margin: 10px 0 0 0;
+    letter-spacing: 1px;
+}

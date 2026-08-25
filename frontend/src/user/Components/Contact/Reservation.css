@@ -187,6 +187,46 @@
     text-align: center;
 }
 
+.reserv-btn-outline-gold-menu {
+    background: #f9a200;
+    color: #000;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 16px 36px;
+    border-radius: 2px;
+    border: 1px solid #ffb347;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.reserv-btn-outline-gold-menu:hover {
+    background-color: transparent;
+    color: #f9a200;
+    border-color: #f9a200;
+}
+
+.reserv-btn-outline-gold {
+    background: transparent;
+    color: #f9a200;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 16px 36px;
+    border-radius: 2px;
+    border: 1px solid #ffb347;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.reserv-btn-outline-gold:hover {
+    background-color: #f9a200;
+    color: #fff;
+    border-color: #f9a200;
+}
+
 /* ---------------- Media Queries ---------------- */
 @media (max-width: 800px) {
     .res-title {

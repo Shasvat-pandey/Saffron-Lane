@@ -8,17 +8,47 @@ const Auth = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const handleSubmit = (e) => {
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError('');
+    setLoading(true);
+
     const formData = new FormData(e.target);
-    const name = formData.get('name') || 'Guest';
     const email = formData.get('email');
+    const password = formData.get('password');
+    const name = formData.get('name') || email.split('@')[0] || 'Guest';
 
-    // Simulate login by saving to local storage
-    localStorage.setItem('saffron_user', JSON.stringify({ name, email }));
+    const endpoint = isLogin ? '/api/auth/login' : '/api/auth/register';
+    const payload = isLogin
+      ? { email, password }
+      : { name, email, password };
 
-    const returnTo = location.state?.from || '/';
-    navigate(returnTo, { replace: true });
+    try {
+      const response = await fetch('http://localhost:5000' + endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        setError(data.message || 'Authentication failed. Please try again.');
+      } else {
+        localStorage.setItem('saffron_user', JSON.stringify(data.user));
+        localStorage.setItem('saffron_token', data.token);
+        const returnTo = location.state?.from || '/';
+        navigate(returnTo, { replace: true });
+      }
+    } catch (error) {
+      setError('Network error. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -56,8 +86,10 @@ const Auth = () => {
             <input type="password" name="password" required />
           </div>
 
-          <button type="submit" className="btn-gold auth-btn">
-            {isLogin ? 'SIGN IN' : 'CREATE ACCOUNT'}
+          {error && <p className="auth-error-text">{error}</p>}
+
+          <button type="submit" className="btn-gold auth-btn" disabled={loading}>
+            {loading ? 'PROCESSING...' : isLogin ? 'SIGN IN' : 'CREATE ACCOUNT'}
           </button>
         </form>
 

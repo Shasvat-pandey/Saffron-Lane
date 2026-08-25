@@ -23,10 +23,10 @@ const Hero = () => {
         </p>
         
         <div className="hero-cta-group">
-          <button className='btn-gold' onClick={() => navigate('/reservation')}>
+          <button className='btn-outline-gold-menu' onClick={() => navigate('/reservation')}>
             RESERVE A TABLE
           </button>
-          <button className='btn-outline-gold' onClick={() => navigate('/explore-more')}>
+          <button className='hero-btn-outline-gold' onClick={() => navigate('/explore-more')}>
             EXPLORE THE MENU
           </button>
         </div>

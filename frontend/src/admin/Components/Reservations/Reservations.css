@@ -1,0 +1,159 @@
+/* src/admin/Components/Reservations/Reservations.css */
+
+/* ---------------- Filter Tabs ---------------- */
+.res-filter-tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.res-tab-btn {
+    background: transparent;
+    border: 1px solid rgba(201, 147, 59, 0.15);
+    color: #a09d98;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 12px 20px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.res-tab-btn:hover {
+    border-color: rgba(201, 147, 59, 0.4);
+    color: #c9933b;
+}
+
+.res-tab-btn.active {
+    border-color: #c9933b;
+    color: #c9933b;
+}
+
+/* ---------------- Reservations List ---------------- */
+.res-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.res-card-row {
+    background-color: transparent;
+    border: 1px solid rgba(201, 147, 59, 0.15);
+    padding: 25px 30px;
+    display: grid;
+    grid-template-columns: 1.5fr 2fr auto;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Columns */
+.res-datetime,
+.res-guest-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.res-date {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #f7f3ed;
+    font-weight: 500;
+}
+
+.res-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: #f7f3ed;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.res-meta,
+.res-contact {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    color: #857f78;
+}
+
+/* ---------------- Actions & Status ---------------- */
+.res-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.res-status-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 10px 18px;
+    text-transform: uppercase;
+    border: 1px solid rgba(201, 147, 59, 0.3);
+    color: #c9933b;
+}
+
+/* Dropdown styling */
+.res-select-wrapper {
+    position: relative;
+}
+
+.res-select-wrapper::after {
+    content: '▼';
+    font-size: 8px;
+    color: #f7f3ed;
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.res-status-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: transparent;
+    border: 1px solid rgba(201, 147, 59, 0.2);
+    color: #f7f3ed;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    padding: 10px 35px 10px 15px;
+    cursor: pointer;
+    outline: none;
+    min-width: 140px;
+}
+
+.res-status-select option {
+    background-color: #0f0a06;
+    color: #f7f3ed;
+}
+
+.res-status-select:focus {
+    border-color: #c9933b;
+}
+
+/* Empty State */
+.res-empty {
+    padding: 40px;
+    text-align: center;
+    color: #857f78;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    border: 1px dashed rgba(201, 147, 59, 0.2);
+}
+
+/* ---------------- Media Queries ---------------- */
+@media (max-width: 900px) {
+    .res-card-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+    }
+    
+    .res-actions {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        margin-top: 10px;
+    }
+}

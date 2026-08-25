@@ -7,6 +7,7 @@ const AdminLayout = () => {
 
   const handleLogout = () => {
     localStorage.removeItem('saffron_user');
+    localStorage.removeItem('saffron_token');
     navigate('/auth');
   };
 
@@ -30,7 +31,7 @@ const AdminLayout = () => {
           
           <button
             onClick={handleLogout}
-            className="admin-nav-link logout-btn"
+            className="admin-nav-link logout-btn signout-btn-gold"
           >
             Sign Out
           </button>
