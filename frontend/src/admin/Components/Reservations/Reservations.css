@@ -78,6 +78,35 @@
     color: #857f78;
 }
 
+.res-note {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: #c9933b;
+    margin-top: 2px;
+}
+
+.admin-feedback-banner {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    padding: 12px 16px;
+    margin: 0 0 24px 0;
+    border-radius: 2px;
+}
+
+.admin-feedback-banner.success {
+    color: #2ecc71;
+    background: rgba(46, 204, 113, 0.08);
+    border: 1px solid rgba(46, 204, 113, 0.25);
+}
+
+.admin-feedback-banner.error {
+    color: #ff6b6b;
+    background: rgba(220, 53, 69, 0.1);
+    border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
 /* ---------------- Actions & Status ---------------- */
 .res-actions {
     display: flex;
@@ -93,6 +122,39 @@
     text-transform: uppercase;
     border: 1px solid rgba(201, 147, 59, 0.3);
     color: #c9933b;
+}
+
+.res-status-label.status-confirmed {
+    border-color: rgba(46, 204, 113, 0.4);
+    color: #2ecc71;
+}
+
+.res-status-label.status-completed {
+    border-color: rgba(160, 157, 152, 0.4);
+    color: #a09d98;
+}
+
+.res-status-label.status-cancelled {
+    border-color: rgba(220, 53, 69, 0.4);
+    color: #ff6b6b;
+}
+
+.res-delete-btn {
+    background: transparent;
+    border: 1px solid rgba(220, 53, 69, 0.3);
+    color: #c93b3b;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    padding: 10px 14px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.res-delete-btn:hover {
+    border-color: rgba(220, 53, 69, 0.8);
+    color: #ff6b6b;
 }
 
 /* Dropdown styling */

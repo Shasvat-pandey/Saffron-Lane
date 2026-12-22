@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { API_BASE_URL } from '../../../config/api'
 import './Reservation.css'
 
 const WriteToUs = () => {
@@ -10,27 +11,41 @@ const WriteToUs = () => {
     event.preventDefault();
     setResult("Sending...");
     const formData = new FormData(event.target);
-    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+    const payload = {
+      name: formData.get('name'),
+      phone: formData.get('phone'),
+      message: formData.get('message'),
+    };
 
-    if (!accessKey) {
-      setResult("Contact form is not configured yet.");
-      return;
-    }
+    try {
+      // Save message to backend so it appears live in Admin Dashboard
+      const backendRes = await fetch(`${API_BASE_URL}/api/messages`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
 
-    formData.append("access_key", accessKey);
+      if (!backendRes.ok) {
+        const errData = await backendRes.json();
+        setResult(errData.message || "Failed to send message.");
+        return;
+      }
 
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: formData
-    });
+      // Optional email forwarding via Web3Forms if configured
+      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+      if (accessKey) {
+        formData.append("access_key", accessKey);
+        await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: formData
+        }).catch(() => {});
+      }
 
-    const data = await response.json();
-
-    if (data.success) {
       setResult("Message Sent Successfully");
       event.target.reset();
-    } else {
-      setResult(data.message);
+    } catch (error) {
+      console.error("Message submit error:", error);
+      setResult("Network error. Please try again.");
     }
   };
 

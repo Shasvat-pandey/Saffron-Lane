@@ -1,12 +1,66 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { API_BASE_URL } from '../../../config/api'
 import './Reservation.css'
+
+const getLocalToday = () => {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
 
 const Reservation = () => {
   const navigate = useNavigate();
   const [result, setResult] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const today = new Date().toISOString().split('T')[0];
+  const today = getLocalToday();
+  const [selectedDate, setSelectedDate] = useState(today);
+  const [settings, setSettings] = useState({
+    nightlyCapacity: 24,
+    closingNote: '',
+    announcement: '',
+  });
+  const [availability, setAvailability] = useState({
+    capacity: 24,
+    seatsLeft: 24,
+  });
+
+  useEffect(() => {
+    const fetchSettings = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/settings`);
+        if (!res.ok) return;
+        const data = await res.json();
+        setSettings({
+          nightlyCapacity: data.nightlyCapacity ?? 24,
+          closingNote: data.closingNote || '',
+          announcement: data.announcement || '',
+        });
+      } catch (err) {
+        console.error('Failed to load house settings:', err);
+      }
+    };
+    fetchSettings();
+  }, []);
+
+  useEffect(() => {
+    const fetchAvailability = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/reservations/availability?date=${encodeURIComponent(selectedDate)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        setAvailability({
+          capacity: data.capacity ?? settings.nightlyCapacity,
+          seatsLeft: data.seatsLeft ?? settings.nightlyCapacity,
+        });
+      } catch (err) {
+        console.error('Failed to load availability:', err);
+      }
+    };
+    fetchAvailability();
+  }, [selectedDate, settings.nightlyCapacity]);
 
   const onSubmit = async (event) => {
     event.preventDefault();
@@ -29,7 +83,7 @@ const Reservation = () => {
 
     // 3. Send it to the Express backend
     try {
-      const response = await fetch('http://localhost:5000/api/reservations', {
+      const response = await fetch(`${API_BASE_URL}/api/reservations`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -40,8 +94,17 @@ const Reservation = () => {
       if (response.ok) {
         setResult("Table Reserved Successfully! We look forward to hosting you.");
         event.target.reset(); // Clear the form
+        const availRes = await fetch(`${API_BASE_URL}/api/reservations/availability?date=${encodeURIComponent(selectedDate)}`);
+        if (availRes.ok) {
+          const availData = await availRes.json();
+          setAvailability({
+            capacity: availData.capacity ?? settings.nightlyCapacity,
+            seatsLeft: availData.seatsLeft ?? settings.nightlyCapacity,
+          });
+        }
       } else {
-        setResult("There was an issue securing your table. Please try again.");
+        const errData = await response.json().catch(() => ({}));
+        setResult(errData.message || "There was an issue securing your table. Please try again.");
       }
     } catch (error) {
       console.error("Booking error:", error);
@@ -56,6 +119,11 @@ const Reservation = () => {
         <div className="res-header">
           <span className="res-subtitle">RESERVATIONS</span>
           <h2 className="res-title">A table set for you.</h2>
+          {settings.announcement && (
+            <p className="res-info" style={{ color: '#f9a200', marginTop: '12px' }}>
+              {settings.announcement}
+            </p>
+          )}
         </div>
 
         <div className="res-form-container">
@@ -79,7 +147,14 @@ const Reservation = () => {
             <div className="form-row">
               <div className="form-group">
                 <label>DATE</label>
-                <input type="date" name="date" required min={today} />
+                <input
+                  type="date"
+                  name="date"
+                  required
+                  min={today}
+                  value={selectedDate}
+                  onChange={(e) => setSelectedDate(e.target.value)}
+                />
               </div>
               <div className="form-group">
                 <label>TIME</label>
@@ -95,12 +170,15 @@ const Reservation = () => {
 
             <div className="form-group full-width">
               <label>GUESTS</label>
-              <input type="number" name="guests" min="1" max="16" required />
+              <input type="number" name="guests" min="1" max={Math.max(availability.capacity, 1)} required />
             </div>
 
             <div className="availability-row">
-              <span>AVAILABILITY · {today}</span>
-              <span className="seats-left">22 of 24 seats left</span>
+              <span>
+                AVAILABILITY · {selectedDate}
+                {settings.closingNote ? ` · ${settings.closingNote}` : ''}
+              </span>
+              <span className="seats-left">{availability.seatsLeft} of {availability.capacity} seats left</span>
             </div>
 
             <div className="form-group full-width">

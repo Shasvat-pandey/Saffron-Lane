@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { scroller } from 'react-scroll'
 
 // User components
@@ -102,6 +102,9 @@ const App = () => {
             <Route path="settings" element={<Settings />} />
           </Route>
         </Route>
+
+        {/* Fallback for unknown URLs */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>
   )
