@@ -54,6 +54,7 @@ const Navbar = () => {
 
   const handleSignOut = () => {
     localStorage.removeItem("saffron_user");
+    localStorage.removeItem("saffron_token");
     setUser(null);
     setDropdownOpen(false);
     navigate("/");
@@ -164,7 +165,8 @@ const Navbar = () => {
             </div>
           ) : (
             <Link
-              to={{ pathname: '/auth', state: { from: location.pathname } }}
+              to="/auth"
+              state={{ from: location.pathname }}
               onClick={() => setMobilemenu(false)}
               className="nav-link-sign"
             >
@@ -177,7 +179,8 @@ const Navbar = () => {
         {location.pathname !== "/reservation" && (
           <li>
             <Link
-              to={user ? "/reservation" : { pathname: '/auth', state: { from: location.pathname } }}
+              to={user ? "/reservation" : "/auth"}
+              state={user ? undefined : { from: location.pathname }}
               onClick={() => setMobilemenu(false)}
               className="btn-reserve-nav"
             >

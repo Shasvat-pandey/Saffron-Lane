@@ -1,67 +1,126 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { useLocation } from 'react-router-dom';
+import { API_BASE_URL } from '../../../config/api';
 import './Reservations.css';
 
+const getLocalToday = () => {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+const TABS = ['ALL', 'TODAY', 'UPCOMING', 'PENDING', 'CONFIRMED', 'COMPLETED', 'CANCELLED'];
+
 const Reservations = () => {
-  const [activeTab, setActiveTab] = useState('ALL');
+  const location = useLocation();
+  const initialTab = TABS.includes(location.state?.initialTab) ? location.state.initialTab : 'ALL';
+
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [reservations, setReservations] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [feedback, setFeedback] = useState({ type: '', text: '' });
 
-  // Updated tabs to match the exact Enum values in your Backend Schema
-  const tabs = ['ALL', 'PENDING', 'CONFIRMED', 'COMPLETED', 'CANCELLED'];
-
-  // Fetch reservations from the backend when the component loads
   useEffect(() => {
-    fetchReservations();
-  }, []);
-
-  const token = localStorage.getItem('saffron_token');
-  const authHeaders = token ? { Authorization: `Bearer ${token}` } : {};
-
-  const fetchReservations = async () => {
-    try {
-      const response = await fetch('http://localhost:5000/api/reservations', {
-        headers: {
-          ...authHeaders
-        }
-      });
-      const data = await response.json();
-      setReservations(data);
-      setLoading(false);
-    } catch (error) {
-      console.error("Failed to fetch reservations:", error);
-      setLoading(false);
+    if (TABS.includes(location.state?.initialTab)) {
+      setActiveTab(location.state.initialTab);
     }
+  }, [location.state]);
+
+  const getAuthHeaders = () => {
+    const token = localStorage.getItem('saffron_token');
+    return token ? { Authorization: `Bearer ${token}` } : {};
   };
 
-  // Filter reservations based on the active tab
-  const filteredReservations = activeTab === 'ALL' 
-    ? reservations 
-    : reservations.filter(res => res.status.toUpperCase() === activeTab);
+  const fetchReservations = useCallback(async () => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/reservations`, {
+        headers: getAuthHeaders(),
+      });
 
-  // Send the updated status to the backend
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.message || 'Failed to fetch reservations.');
+      }
+
+      setReservations(Array.isArray(data) ? data : []);
+      setFeedback({ type: '', text: '' });
+    } catch (error) {
+      console.error('Failed to fetch reservations:', error);
+      setFeedback({ type: 'error', text: error.message || 'Failed to load reservations.' });
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchReservations();
+  }, [fetchReservations]);
+
+  const today = getLocalToday();
+
+  const matchesTab = (res, tab) => {
+    const status = (res.status || '').toUpperCase();
+    if (tab === 'ALL') return true;
+    if (tab === 'TODAY') return res.date === today && status !== 'CANCELLED';
+    if (tab === 'UPCOMING') return res.date >= today && status !== 'CANCELLED' && status !== 'COMPLETED';
+    return status === tab;
+  };
+
+  const filteredReservations = reservations.filter((res) => matchesTab(res, activeTab));
+
+  const getTabCount = (tab) => reservations.filter((res) => matchesTab(res, tab)).length;
+
   const handleStatusChange = async (id, newStatus) => {
-    // Ensure the string perfectly matches the backend schema (e.g., 'Confirmed')
     const formattedStatus = newStatus.charAt(0).toUpperCase() + newStatus.slice(1).toLowerCase();
+    setFeedback({ type: '', text: '' });
 
     try {
-      const response = await fetch(`http://localhost:5000/api/reservations/${id}/status`, {
+      const response = await fetch(`${API_BASE_URL}/api/reservations/${id}/status`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          ...authHeaders
+          ...getAuthHeaders(),
         },
-        body: JSON.stringify({ status: formattedStatus })
+        body: JSON.stringify({ status: formattedStatus }),
       });
 
-      if (response.ok) {
-        const updatedReservation = await response.json();
-        // Update the screen instantly without refreshing
-        setReservations(reservations.map(res => 
-          res._id === id ? updatedReservation : res
-        ));
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.message || 'Failed to update status.');
       }
+
+      setReservations((prev) => prev.map((res) => (res._id === id ? data : res)));
+      setFeedback({ type: 'success', text: `Reservation marked as ${formattedStatus}.` });
+      setTimeout(() => setFeedback({ type: '', text: '' }), 3000);
     } catch (error) {
-      console.error("Failed to update status:", error);
+      console.error('Failed to update status:', error);
+      setFeedback({ type: 'error', text: error.message || 'Failed to update status.' });
+    }
+  };
+
+  const handleDelete = async (id) => {
+    if (!window.confirm('Are you sure you want to permanently delete this reservation?')) return;
+    setFeedback({ type: '', text: '' });
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/reservations/${id}`, {
+        method: 'DELETE',
+        headers: getAuthHeaders(),
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.message || 'Failed to delete reservation.');
+      }
+
+      setReservations((prev) => prev.filter((res) => res._id !== id));
+      setFeedback({ type: 'success', text: 'Reservation deleted.' });
+      setTimeout(() => setFeedback({ type: '', text: '' }), 3000);
+    } catch (error) {
+      console.error('Failed to delete reservation:', error);
+      setFeedback({ type: 'error', text: error.message || 'Failed to delete reservation.' });
     }
   };
 
@@ -77,15 +136,19 @@ const Reservations = () => {
         <div className="title-divider"></div>
       </div>
 
+      {feedback.text && (
+        <p className={`admin-feedback-banner ${feedback.type}`}>{feedback.text}</p>
+      )}
+
       {/* Filter Tabs */}
       <div className="res-filter-tabs">
-        {tabs.map(tab => (
-          <button 
+        {TABS.map((tab) => (
+          <button
             key={tab}
             className={`res-tab-btn ${activeTab === tab ? 'active' : ''}`}
             onClick={() => setActiveTab(tab)}
           >
-            {tab}
+            {tab} ({getTabCount(tab)})
           </button>
         ))}
       </div>
@@ -94,11 +157,9 @@ const Reservations = () => {
       <div className="res-list-container">
         {filteredReservations.map((res) => (
           <div className="res-card-row" key={res._id}>
-            
             {/* Left: Date & Time */}
             <div className="res-datetime">
               <span className="res-date">{res.date}</span>
-              {/* Changed res.seats to res.guests to match Mongoose schema */}
               <span className="res-meta">{res.time} &middot; {res.guests} seats</span>
             </div>
 
@@ -106,18 +167,21 @@ const Reservations = () => {
             <div className="res-guest-info">
               <span className="res-name">{res.name}</span>
               <span className="res-contact">{res.email} &middot; {res.phone}</span>
+              {res.specialRequests && (
+                <span className="res-note">Note: {res.specialRequests}</span>
+              )}
             </div>
 
             {/* Right: Status & Actions */}
             <div className="res-actions">
-              <span className={`res-status-label status-${res.status.toLowerCase()}`}>
+              <span className={`res-status-label status-${(res.status || '').toLowerCase()}`}>
                 {res.status}
               </span>
-              
+
               <div className="res-select-wrapper">
-                <select 
-                  className="res-status-select" 
-                  value={res.status.toLowerCase()}
+                <select
+                  className="res-status-select"
+                  value={(res.status || 'pending').toLowerCase()}
                   onChange={(e) => handleStatusChange(res._id, e.target.value)}
                 >
                   <option value="pending">pending</option>
@@ -126,13 +190,20 @@ const Reservations = () => {
                   <option value="cancelled">cancelled</option>
                 </select>
               </div>
-            </div>
 
+              <button
+                type="button"
+                className="res-delete-btn"
+                onClick={() => handleDelete(res._id)}
+              >
+                DELETE
+              </button>
+            </div>
           </div>
         ))}
 
         {filteredReservations.length === 0 && (
-          <div className="res-empty">No reservations found for this status.</div>
+          <div className="res-empty">No reservations found for this view.</div>
         )}
       </div>
     </div>

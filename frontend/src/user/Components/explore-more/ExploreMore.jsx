@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { API_BASE_URL } from '../../../config/api'
 import './ExploreMore.css'
 
 // Import the main hero image used on your home page here:
@@ -20,7 +21,7 @@ const ExploreMore = () => {
   useEffect(() => {
     const fetchMenu = async () => {
       try {
-        const response = await fetch('http://localhost:5000/api/menu');
+        const response = await fetch(`${API_BASE_URL}/api/menu`);
         const data = await response.json();
         setMenuItems(data);
         setLoading(false);

@@ -8,7 +8,7 @@ const AdminLayout = () => {
   const handleLogout = () => {
     localStorage.removeItem('saffron_user');
     localStorage.removeItem('saffron_token');
-    navigate('/auth');
+    navigate('/admin-xyz/login');
   };
 
   const navLinkClass = ({ isActive }) =>

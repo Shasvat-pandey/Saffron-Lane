@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { API_BASE_URL } from '../../../config/api'
 import './AuthProfile.css'
 
 
@@ -20,14 +21,15 @@ const Auth = () => {
     const email = formData.get('email');
     const password = formData.get('password');
     const name = formData.get('name') || email.split('@')[0] || 'Guest';
+    const phone = formData.get('phone') || '';
 
     const endpoint = isLogin ? '/api/auth/login' : '/api/auth/register';
     const payload = isLogin
       ? { email, password }
-      : { name, email, password };
+      : { name, email, phone, password };
 
     try {
-      const response = await fetch('http://localhost:5000' + endpoint, {
+      const response = await fetch(`${API_BASE_URL}${endpoint}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -92,12 +94,6 @@ const Auth = () => {
             {loading ? 'PROCESSING...' : isLogin ? 'SIGN IN' : 'CREATE ACCOUNT'}
           </button>
         </form>
-
-        <div className="auth-divider">
-          <span>OR</span>
-        </div>
-
-        <button className="btn-outline-gold auth-btn">CONTINUE WITH GOOGLE</button>
 
         <div className="auth-footer">
           {isLogin ? (

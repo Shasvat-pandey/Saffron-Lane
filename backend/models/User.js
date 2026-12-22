@@ -10,6 +10,11 @@ const userSchema = new mongoose.Schema({
         required: true,
         unique: true // Prevents two users from registering with the same email
     },
+    phone: {
+        type: String,
+        default: '',
+        trim: true
+    },
     password: {
         type: String,
         required: true
