@@ -30,8 +30,7 @@ const ExploreGallery = () => {
           <span className="sg-title-gold">on every plate.</span>
         </h1>
         <p className="sg-description">
-          A quiet walk through Saffron Lane — the rooms, the rituals, and the<br />
-          pure-vegetarian plates that leave the kitchen each evening.
+          A quiet walk through Saffron Lane — the rooms, the rituals, and the pure-vegetarian plates that leave the kitchen each evening.
         </p>
       </div>
 
@@ -61,8 +60,7 @@ const ExploreGallery = () => {
         <div className="sg-cta-divider"></div>
         <span className="sg-subtitle">EXPERIENCE IT YOURSELF</span>
         <p className="sg-cta-text">
-          The gallery is only the beginning. The room, the service, and the slow unfolding of<br />
-          each course are best lived in person.
+          The gallery is only the beginning. The room, the service, and the slow unfolding of each course are best lived in person.
         </p>
         <div className="sg-btn-group">
           <button className="sg-btn-gold" onClick={() => navigate('/reservation')}>

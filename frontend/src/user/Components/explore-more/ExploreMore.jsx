@@ -50,8 +50,7 @@ const ExploreMore = () => {
           <span className="menu-title-gold">plated with patience.</span>
         </h1>
         <p className="menu-hero-desc">
-          A pure-vegetarian tasting menu, drawn from the day's market and<br/>
-          the season's mood.
+          A pure-vegetarian tasting menu, drawn from the day's market and the season's mood.
         </p>
       </div>
 
@@ -110,9 +109,7 @@ const ExploreMore = () => {
       <div className="menu-footer-section">
         <span className="dietary-title">DIETARY</span>
         <p className="dietary-desc">
-          The entire kitchen is pure vegetarian. Vegan, gluten-free, and Jain-friendly<br/>
-          preparations are available on request — please note them with your reservation and<br/>
-          we'll write the evening for you.
+          The entire kitchen is pure vegetarian. Vegan, gluten-free, and Jain-friendly preparations are available on request — please note them with your reservation and we'll write the evening for you.
         </p>
         <div className="menu-actions">
           <button className="btn-outline-gold-menu" onClick={() => navigate('/reservation')}>RESERVE A TABLE</button>

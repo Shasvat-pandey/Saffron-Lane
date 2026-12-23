@@ -1,38 +1,38 @@
-/* src/user/Components/explore-gallery/ExploreGallery.css */
-
+/* ---------------- Small Mobile Base (320px–480px) ---------------- */
 .sg-page-wrapper {
     background: linear-gradient(180deg, #0a0704 0%, #110b06 100%);
-    min-height: 100vh;
-    padding: 100px 20px 60px 20px;
+    min-height: 100dvh;
+    padding: 96px 16px 56px;
     font-family: 'Plus Jakarta Sans', sans-serif;
     color: #f7f3ed;
 }
 
-/* ---------------- Hero Section ---------------- */
+/* Hero Section */
 .sg-hero-section {
     text-align: center;
-    margin-bottom: 80px;
-    margin-top: 40px;
+    margin: 24px auto 48px;
+    max-width: 820px;
 }
 
 .sg-subtitle {
     font-family: 'Cinzel', serif;
     color: #c9933b;
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 600;
-    letter-spacing: 4px;
+    letter-spacing: 0.32em;
     text-transform: uppercase;
     display: block;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .sg-title {
     font-family: 'Playfair Display', serif;
-    font-size: 72px;
+    font-size: clamp(2rem, 1.3rem + 3.4vw, 4.5rem);
     font-weight: 400;
     line-height: 1.1;
-    margin: 0 0 30px 0;
+    margin: 0 0 22px 0;
     color: #f7f3ed;
+    text-wrap: balance;
 }
 
 .sg-title-gold {
@@ -42,16 +42,18 @@
 
 .sg-description {
     color: #a09d98;
-    font-size: 15px;
-    line-height: 1.6;
+    font-size: clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem);
+    line-height: 1.65;
     max-width: 600px;
     margin: 0 auto;
+    text-wrap: pretty;
 }
 
-/* ---------------- Masonry Grid ---------------- */
+/* Masonry Grid */
 .sg-grid-container {
     display: flex;
-    gap: 20px;
+    flex-direction: column;
+    gap: 16px;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -59,13 +61,15 @@
 .sg-grid-column {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    flex: 1; /* Makes all 3 columns equal width */
+    gap: 16px;
+    flex: 1;
+    min-width: 0;
 }
 
 .sg-grid-column img {
     width: 100%;
     object-fit: cover;
+    display: block;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     transition: transform 0.4s ease;
 }
@@ -74,53 +78,53 @@
     transform: scale(1.02);
 }
 
-/* Adjusting heights to create the exact masonry effect from the image */
-.sg-img-tall {
-    height: 450px;
-}
-
+.sg-img-tall,
 .sg-img-short {
-    height: 280px;
+    height: auto;
+    aspect-ratio: 4 / 3;
 }
 
-/* ---------------- CTA Section ---------------- */
+/* CTA Section */
 .sg-cta-section {
     text-align: center;
     max-width: 800px;
-    margin: 100px auto 40px auto;
+    margin: 64px auto 32px;
 }
 
 .sg-cta-divider {
     width: 1px;
-    height: 80px;
+    height: 60px;
     background: linear-gradient(to bottom, rgba(201, 147, 59, 0), rgba(201, 147, 59, 0.4), rgba(201, 147, 59, 0));
-    margin: 0 auto 40px auto;
+    margin: 0 auto 30px;
 }
 
 .sg-cta-text {
     color: #a09d98;
-    font-size: 15px;
+    font-size: clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem);
     line-height: 1.6;
-    margin: 20px auto 40px auto;
+    margin: 18px auto 32px;
+    text-wrap: pretty;
 }
 
 .sg-btn-group {
     display: flex;
-    justify-content: center;
-    gap: 20px;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
 }
 
-/* Specific Buttons for the Gallery Page */
 .sg-btn-gold,
 .sg-btn-outline {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    padding: 15px 35px;
+    padding: 14px 32px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 300px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .sg-btn-gold {
@@ -143,24 +147,74 @@
     border-color: #f9a200;
 }
 
-/* ---------------- Media Queries ---------------- */
-@media (max-width: 900px) {
-    .sg-title {
-        font-size: 52px;
+/* ---------------- Mobile (481px–767px) ---------------- */
+@media (min-width: 481px) {
+    .sg-page-wrapper {
+        padding: 104px 20px 60px;
     }
-    .sg-grid-container {
-        flex-direction: column;
-    }
-    .sg-img-tall, .sg-img-short {
-        height: auto;
-        aspect-ratio: 4/3; /* Uniform blocks on mobile */
-    }
+
     .sg-btn-group {
-        flex-direction: column;
-        align-items: center;
+        flex-direction: row;
+        justify-content: center;
+        gap: 20px;
     }
-    .sg-btn-gold, .sg-btn-outline {
-        width: 100%;
-        max-width: 300px;
+
+    .sg-btn-gold,
+    .sg-btn-outline {
+        width: auto;
+        max-width: none;
+        padding: 15px 35px;
+    }
+}
+
+/* ---------------- Tablet (768px–1023px) ---------------- */
+@media (min-width: 768px) {
+    .sg-hero-section {
+        margin: 40px auto 64px;
+    }
+
+    .sg-grid-container {
+        flex-direction: row;
+        gap: 18px;
+    }
+
+    .sg-grid-column {
+        gap: 18px;
+    }
+
+    .sg-img-tall {
+        aspect-ratio: 3 / 4;
+    }
+
+    .sg-img-short {
+        aspect-ratio: 4 / 3;
+    }
+
+    .sg-cta-section {
+        margin: 90px auto 40px;
+    }
+
+    .sg-cta-divider {
+        height: 80px;
+        margin-bottom: 40px;
+    }
+}
+
+/* ---------------- Small Laptop (1024px+) ---------------- */
+@media (min-width: 1024px) {
+    .sg-grid-container,
+    .sg-grid-column {
+        gap: 20px;
+    }
+
+    .sg-hero-section {
+        margin-bottom: 80px;
+    }
+}
+
+/* ---------------- Large Desktop (1440px+) ---------------- */
+@media (min-width: 1440px) {
+    .sg-grid-container {
+        max-width: 1320px;
     }
 }

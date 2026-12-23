@@ -207,8 +207,8 @@ const Dashboard = () => {
       </div>
 
       {/* ---------------- Live Recent Activity Section ---------------- */}
-      <div className="admin-header" style={{ marginTop: '60px' }}>
-        <h2 className="admin-title" style={{ fontSize: '24px' }}>Recent Activity</h2>
+      <div className="admin-header recent-activity-header">
+        <h2 className="admin-title recent-activity-title">Recent Activity</h2>
         <button className="dashboard-refresh-btn" onClick={fetchDashboardData} disabled={loading}>
           {loading ? 'REFRESHING...' : 'REFRESH'}
         </button>

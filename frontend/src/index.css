@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,800;1,800&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+
 * {
   margin: 0;
   padding: 0;
@@ -6,11 +7,17 @@
   font-family: "Outfit", sans-serif;
 }
 
-html, body {
+html,
+body {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: #110803;
+}
+
+img,
+video {
+  max-width: 100%;
 }
 
 a {
@@ -20,11 +27,16 @@ a {
   cursor: pointer;
 }
 
+.container {
+  width: 100%;
+  min-width: 0;
+}
+
 .btn {
   background: rgb(255, 179, 71);
   color: #212121;
-  padding: 14px 25px;
-  font-size: 16px;
+  padding: clamp(0.75rem, 1.5vw, 0.875rem) clamp(1.25rem, 2.5vw, 1.5625rem);
+  font-size: clamp(0.875rem, 0.82rem + 0.25vw, 1rem);
   border-radius: 30px;
   cursor: pointer;
   border: 0;
@@ -39,8 +51,8 @@ a {
   margin-left: 10px;
 }
 
-@media (max-width: 1200px) {
+@media (min-width: 1200px) {
   .btn {
-    padding: 14px 22px;
+    padding: 14px 25px;
   }
 }

@@ -1,10 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400&display=swap');
 
+/* ---------------- Small Mobile Base (320px–480px) ---------------- */
 .testimonials {
     background-color: #150a06;
-    margin: 80px auto;
-    padding: 30px;
+    margin: clamp(2.5rem, 6vw, 5rem) auto;
+    padding: clamp(1.25rem, 4vw, 1.875rem);
     position: relative;
+    width: 92%;
     max-width: 900px;
     text-align: center;
 }
@@ -23,10 +25,9 @@
     list-style: none;
 }
 
-/* Forces each slide to take up exactly 100% of the container width */
 .slider ul li {
     min-width: 100%;
-    padding: 20px 0;
+    padding: 14px 4px;
     box-sizing: border-box;
 }
 
@@ -37,95 +38,110 @@
     justify-content: center;
 }
 
-/* Gold Quotation Mark */
 .quote-mark {
     font-family: 'Playfair Display', serif;
-    font-size: 65px;
+    font-size: clamp(2.75rem, 2.2rem + 2vw, 4.0625rem);
     font-style: italic;
-    color: #c9933b; /* Antique gold */
+    color: #c9933b;
     line-height: 1;
-    margin-bottom: 25px;
+    margin-bottom: 18px;
 }
 
-/* Main Review Text */
 .review-text {
     font-family: 'Playfair Display', serif;
     font-style: italic;
-    font-size: 24px;
-    color: #f7f3ed; /* Warm off-white */
+    font-size: clamp(1rem, 0.85rem + 0.8vw, 1.5rem);
+    color: #f7f3ed;
     line-height: 1.6;
-    margin-bottom: 40px;
+    margin-bottom: 28px;
     max-width: 800px;
+    text-wrap: pretty;
 }
 
 .user-info {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
 }
 
-/* Author Name */
 .user-info h3 {
     font-family: 'Cinzel', serif;
-    font-size: 15px;
+    font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.9375rem);
     font-weight: 600;
-    letter-spacing: 2px;
+    letter-spacing: 0.14em;
     color: #c9933b;
     text-transform: uppercase;
     margin: 0;
 }
 
-/* Author Role */
 .user-info span {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 13px;
-    color: #a09d98; /* Muted grey/brown */
+    font-size: 0.8125rem;
+    color: #a09d98;
 }
 
-/* ---------------- Bottom Dash Indicators ---------------- */
+/* Bottom Dash Indicators with comfortable vertical touch target */
 .slider-dots {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 15px;
-    margin-top: 40px;
+    gap: 12px;
+    margin-top: 24px;
 }
 
-/* Inactive dash */
 .dot {
-    width: 35px;
+    width: 24px;
     height: 1px;
-    background: rgba(201, 147, 59, 0.3); /* Faint gold */
+    padding-block: 10px;
+    background: rgba(201, 147, 59, 0.3);
+    background-clip: content-box;
+    box-sizing: content-box;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, height 0.3s ease, width 0.3s ease;
 }
 
-/* Active dash */
 .dot.active {
-    background: #c9933b; /* Solid gold */
+    background: #c9933b;
+    background-clip: content-box;
     height: 2px;
 }
 
-/* ------------ Media Queries ------------------*/
-
-@media (max-width: 800px) {
-    .review-text {
-        font-size: 20px;
+/* ---------------- Mobile (481px–767px) ---------------- */
+@media (min-width: 481px) {
+    .testimonials {
+        width: 90%;
     }
-    .quote-mark {
-        font-size: 55px;
+
+    .dot {
+        width: 30px;
     }
 }
 
-@media (max-width: 600px) {
+/* ---------------- Tablet (768px+) ---------------- */
+@media (min-width: 768px) {
+    .slider ul li {
+        padding: 20px 0;
+    }
+
+    .quote-mark {
+        margin-bottom: 25px;
+    }
+
     .review-text {
-        font-size: 16px;
+        margin-bottom: 40px;
     }
-    .user-info h3 {
-        font-size: 13px;
+
+    .user-info {
+        gap: 8px;
     }
+
+    .slider-dots {
+        gap: 15px;
+        margin-top: 40px;
+    }
+
     .dot {
-        width: 25px;
+        width: 35px;
     }
 }

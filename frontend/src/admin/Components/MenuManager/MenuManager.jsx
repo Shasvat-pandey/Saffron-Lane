@@ -173,13 +173,13 @@ const MenuManager = () => {
 
   return (
     <div className="menu-manager-container">
-      <div className="admin-header-new" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '20px', flexWrap: 'wrap' }}>
-        <div>
+      <div className="admin-header-new menu-manager-header">
+        <div className="menu-manager-heading">
           <span className="house-console">MENU MANAGER</span>
           <h1 className="admin-title-new">Current Offerings</h1>
           <div className="title-divider"></div>
         </div>
-        <button className="btn-gold" onClick={() => openModal()}>
+        <button className="btn-gold menu-add-btn" onClick={() => openModal()}>
           + ADD NEW DISH
         </button>
       </div>

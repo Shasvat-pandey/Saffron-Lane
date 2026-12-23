@@ -1,104 +1,104 @@
+/* ---------------- Small Mobile Base (320px–480px) ---------------- */
 .campus {
-    margin: 100px auto; /* Centers the container */
-    width: 90%;
+    margin: clamp(2.5rem, 6vw, 6.25rem) auto;
+    width: 92%;
     max-width: 1200px;
     text-align: center;
     box-sizing: border-box;
-    padding: 60px 0; /* Added padding to prevent the shifted images from clipping */
+    padding: clamp(1.5rem, 4vw, 3.75rem) 0;
 }
 
 .gallery {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 25px; 
-    width: 100%; 
-    margin-bottom: 60px; /* Increased bottom margin for the button */
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    width: 100%;
+    margin-bottom: clamp(2rem, 5vw, 3.75rem);
     box-sizing: border-box;
 }
 
 .gallery img {
-    flex: 1 1 0;      
-    width: 100%;      
-    height: 400px;    /* Slightly shorter to emphasize the stagger */
+    width: 100%;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: 0; /* Sharp corners to match the image */
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Subtle dark shadow for depth */
+    border-radius: 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     transition: transform 0.4s ease;
+    transform: none;
 }
 
-/* ---------------- The Stagger Effect ---------------- */
-/* Pushes the 1st and 3rd images down */
-.gallery img:nth-child(odd) {
-    transform: translateY(30px);
+/* Note: .btn-outline-gold-menu base styles live in Hero.css — keep button sizing fluid here */
+.campus .btn-outline-gold-menu {
+    width: 100%;
+    max-width: 300px;
 }
 
-/* Pushes the 2nd and 4th images up */
-.gallery img:nth-child(even) {
-    transform: translateY(-30px);
-}
-
-/* ---------------- The Gold Outline Button ---------------- */
-.btn-outline-gold-menu {
-    background: #f9a200;
-    color: #000;
-    font-family: 'Cinzel', serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    padding: 16px 36px;
-    border-radius: 2px;
-    border: 1px solid #ffb347;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.btn-outline-gold-menu:hover {
-    background-color: transparent;
-    color: #f9a200;
-    border-color: #f9a200;
-}
-
-
-/* ------------ Media Queries ------------------*/
-
-/* Tablet (2 columns) */
-@media (max-width: 1024px) {
+/* ---------------- Mobile (481px–767px) ---------------- */
+@media (min-width: 481px) {
     .campus {
-        margin: 50px auto;
-        padding: 40px 0;
+        width: 90%;
     }
 
+    .campus .btn-outline-gold-menu {
+        width: auto;
+        max-width: none;
+    }
+}
+
+/* ---------------- Tablet (768px–1023px) ---------------- */
+@media (min-width: 768px) {
     .gallery {
-        flex-wrap: wrap;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 20px;
     }
 
     .gallery img {
-        flex: 1 1 calc(50% - 10px); 
-        height: 300px;
+        aspect-ratio: 3 / 4;
     }
 
-    /* Redefine stagger for a 2-column grid */
     .gallery img:nth-child(odd) {
-        transform: translateY(20px); /* Left column goes down */
+        transform: translateY(16px);
     }
-    
+
     .gallery img:nth-child(even) {
-        transform: translateY(-20px); /* Right column goes up */
+        transform: translateY(-16px);
     }
 }
 
-/* Mobile Screens (1 column) */
-@media (max-width: 480px) {
-    .gallery img {
-        flex: 1 1 100%; 
-        height: 250px;
+/* ---------------- Small Laptop (1024px–1199px) ---------------- */
+@media (min-width: 1024px) {
+    .gallery {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 22px;
     }
 
-    /* Turn off the stagger effect when everything is in one single column */
-    .gallery img:nth-child(odd),
+    .gallery img:nth-child(odd) {
+        transform: translateY(24px);
+    }
+
     .gallery img:nth-child(even) {
-        transform: translateY(0);
+        transform: translateY(-24px);
+    }
+}
+
+/* ---------------- Laptop (1200px–1439px) ---------------- */
+@media (min-width: 1200px) {
+    .gallery {
+        gap: 25px;
+    }
+
+    .gallery img:nth-child(odd) {
+        transform: translateY(30px);
+    }
+
+    .gallery img:nth-child(even) {
+        transform: translateY(-30px);
+    }
+}
+
+/* ---------------- Large Desktop (1440px+) ---------------- */
+@media (min-width: 1440px) {
+    .campus {
+        max-width: 1320px;
     }
 }

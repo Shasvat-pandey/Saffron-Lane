@@ -12,8 +12,7 @@ const Footer = () => {
             <span className="star">✦</span> SAFFRON LANE
           </h2>
           <p className="footer-desc">
-            A pure-vegetarian house of seasonal Indian & Mediterranean cuisine, served by candlelight.<br/>
-            Reservations recommended for dinner service.
+            A pure-vegetarian house of seasonal Indian &amp; Mediterranean cuisine, served by candlelight. Reservations recommended for dinner service.
           </p>
           <p className="footer-highlight">
             PURE VEGETARIAN · NO ALCOHOL ON THE TABLE

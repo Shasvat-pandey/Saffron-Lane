@@ -1,96 +1,117 @@
-/* If your Programs section is wrapped in a container, apply this deep brown background */
-.programs-container { 
-    background-color: #0f0a06; /* Deep espresso brown from the image */
-    padding-bottom: 80px;
+/* ---------------- Small Mobile Base (320px–480px) ---------------- */
+.programs-container {
+    background-color: #0f0a06;
+    padding-bottom: clamp(3rem, 6vw, 5rem);
 }
 
 .programs {
     margin: 0 auto;
-    width: 90%;
+    width: 92%;
     max-width: 1100px;
-    display: flex;
-    align-items: stretch;
-    justify-content: space-between;
-    gap: 30px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
 }
 
 .program-card {
-    flex: 1 1 31%;
-    border: 1px solid rgba(201, 147, 59, 0.15); /* Faint antique gold border */
+    border: 1px solid rgba(201, 147, 59, 0.15);
     display: flex;
     flex-direction: column;
-    background-color: #0f0a06; /* Matches the deep brown background */
+    background-color: #0f0a06;
+    min-width: 0;
     transition: border-color 0.4s ease;
 }
 
 .program-card:hover {
-    border-color: rgba(201, 147, 59, 0.5); /* Brighter gold on hover */
+    border-color: rgba(201, 147, 59, 0.5);
 }
 
 .img-container {
     position: relative;
     width: 100%;
+    overflow: hidden;
 }
 
 .img-container img {
     width: 100%;
     display: block;
-    border-radius: 0; 
+    border-radius: 0;
     object-fit: cover;
-    aspect-ratio: 5/5; 
-    border-bottom: 1px solid rgba(201, 147, 59, 0.15); /* Separator line */
+    aspect-ratio: 1 / 1;
+    border-bottom: 1px solid rgba(201, 147, 59, 0.15);
 }
 
 .card-content {
-    padding: 30px 25px;
+    padding: clamp(1.25rem, 2.5vw, 1.875rem) clamp(1rem, 2vw, 1.5625rem);
     display: flex;
     flex-direction: column;
-    flex-grow: 1; 
+    flex-grow: 1;
 }
 
 .card-category {
     font-family: 'Cinzel', serif;
-    color: #c9933b; /* Antique gold */
-    font-size: 10px;
-    letter-spacing: 2px;
+    color: #c9933b;
+    font-size: 0.625rem;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     margin-bottom: 10px;
 }
 
 .card-title {
     font-family: 'Playfair Display', serif;
-    font-size: 28px;
+    font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
     font-weight: 400;
     font-style: italic;
-    color: #f7f3ed; /* Warm off-white */
-    margin-bottom: 15px;
+    color: #f7f3ed;
+    margin-bottom: 12px;
+    line-height: 1.25;
 }
 
 .card-desc {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 13px;
-    color: #9b9188; /* Warm earthy grey/brown for description text */
+    font-size: 0.8125rem;
+    color: #9b9188;
     line-height: 1.7;
     text-align: left;
+    text-wrap: pretty;
 }
 
-/* ------------ Media Query ------------------*/
-
-@media (max-width: 900px) {
+/* ---------------- Mobile (481px–767px) ---------------- */
+@media (min-width: 481px) {
     .programs {
+        width: 90%;
+    }
+}
+
+/* ---------------- Tablet (768px–1023px) ---------------- */
+@media (min-width: 768px) {
+    .programs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 20px;
     }
+
     .card-title {
-        font-size: 24px;
+        margin-bottom: 15px;
     }
 }
 
-@media (max-width: 650px) {
+/* ---------------- Small Laptop (1024px–1199px) ---------------- */
+@media (min-width: 1024px) {
     .programs {
-        flex-direction: column;
+        gap: 28px;
     }
-    .program-card {
-        flex-basis: 100%;
-        margin-bottom: 25px;
+}
+
+/* ---------------- Laptop (1200px–1439px) ---------------- */
+@media (min-width: 1200px) {
+    .programs {
+        gap: 30px;
+    }
+}
+
+/* ---------------- Large Desktop (1440px+) ---------------- */
+@media (min-width: 1440px) {
+    .programs {
+        max-width: 1220px;
     }
 }

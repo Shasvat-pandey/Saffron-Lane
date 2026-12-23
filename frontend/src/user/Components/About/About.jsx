@@ -18,6 +18,7 @@ const About = () => {
               autoPlay 
               muted 
               loop 
+              playsInline
               controls 
             />
             <div className="video-caption">CHEF ELENA MARCHETTI</div>

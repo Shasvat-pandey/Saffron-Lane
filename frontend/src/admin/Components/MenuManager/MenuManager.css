@@ -1,69 +1,101 @@
-/* src/admin/Components/MenuManager/MenuManager.css */
-
+/* ---------------- Small Mobile Base (320px–480px) ---------------- */
 .menu-manager-container {
     width: 100%;
+    min-width: 0;
 }
 
-/* ---------------- Filter Tabs ---------------- */
+.menu-manager-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+}
+
+.menu-manager-heading {
+    min-width: 0;
+}
+
+.menu-add-btn {
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Filter Tabs */
 .menu-filter-tabs {
     display: flex;
-    gap: 15px;
-    margin-bottom: 40px;
-    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+}
+
+.menu-filter-tabs::-webkit-scrollbar {
+    display: none;
 }
 
 .menu-tab-btn {
     background: transparent;
-    border: 1px solid rgba(201, 147, 59, 0.15);
+    border: 1px solid rgba(201, 147, 59, 0.18);
     color: #a09d98;
     font-family: 'Cinzel', serif;
-    font-size: 10px;
-    letter-spacing: 2px;
-    padding: 12px 20px;
+    font-size: 0.625rem;
+    letter-spacing: 0.11em;
+    padding: 10px 14px;
     cursor: pointer;
     text-transform: uppercase;
-    transition: all 0.3s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
 }
 
 .menu-tab-btn:hover {
-    border-color: rgba(201, 147, 59, 0.4);
+    border-color: rgba(201, 147, 59, 0.45);
     color: #c9933b;
 }
 
 .menu-tab-btn.active {
     border-color: #c9933b;
-    color: #c9933b;
+    color: #f9a200;
+    background: rgba(201, 147, 59, 0.06);
 }
 
-/* ---------------- Menu List View ---------------- */
+/* Menu List View */
 .menu-category-section {
-    margin-bottom: 50px;
+    margin-bottom: 36px;
 }
 
 .menu-category-title {
     font-family: 'Playfair Display', serif;
-    font-size: 26px;
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
     color: #f9a200;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
     font-weight: 500;
 }
 
 .menu-items-wrapper {
     display: flex;
     flex-direction: column;
+    gap: 12px;
 }
 
+/* Framed dish cards on mobile for clear separation */
 .menu-item-row {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    transition: opacity 0.3s ease;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 16px 14px;
+    border: 1px solid rgba(201, 147, 59, 0.15);
+    background: rgba(255, 255, 255, 0.01);
+    transition: opacity 0.3s ease, border-color 0.25s ease;
+    min-width: 0;
 }
 
 .item-hidden {
-    opacity: 0.4;
+    opacity: 0.45;
 }
 
 .item-info {
@@ -71,79 +103,94 @@
     flex-direction: column;
     gap: 6px;
     flex: 1;
+    min-width: 0;
 }
 
 .item-name {
     font-family: 'Playfair Display', serif;
-    font-size: 20px;
+    font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
     color: #f7f3ed;
     margin: 0;
     font-weight: 500;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
 }
 
 .item-note {
     font-family: 'Playfair Display', serif;
     font-style: italic;
-    font-size: 14px;
+    font-size: 0.875rem;
     color: #a09d98;
     margin: 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 .item-controls {
     display: flex;
-    align-items: center;
-    gap: 30px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .item-price {
     font-family: 'Playfair Display', serif;
-    font-size: 20px;
+    font-size: 1.25rem;
     color: #f9a200;
     font-weight: 600;
 }
 
 .item-actions {
-    display: flex;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
 }
 
 .action-btn {
     background: transparent;
-    border: 1px solid rgba(201, 147, 59, 0.15);
-    color: #857f78;
+    border: 1px solid rgba(201, 147, 59, 0.2);
+    color: #a09d98;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    padding: 8px 16px;
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    padding: 9px 8px;
     text-transform: uppercase;
     cursor: pointer;
-    transition: all 0.2s ease;
+    text-align: center;
+    white-space: nowrap;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
 .action-btn:hover {
-    border-color: rgba(201, 147, 59, 0.4);
-    color: #a09d98;
+    border-color: rgba(201, 147, 59, 0.55);
+    color: #f7f3ed;
 }
 
 .btn-delete {
-    border-color: rgba(220, 53, 69, 0.3);
-    color: #c93b3b;
+    border-color: rgba(220, 53, 69, 0.35);
+    color: #e05252;
 }
 
 .btn-delete:hover {
-    border-color: rgba(220, 53, 69, 0.8);
-    color: #dc3545;
+    border-color: rgba(220, 53, 69, 0.85);
+    color: #ff6b6b;
+    background: rgba(220, 53, 69, 0.08);
 }
 
-/* ---------------- Popup Modal Styling ---------------- */
+/* Popup Modal Styling */
 .modal-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    padding: 16px;
     background: rgba(10, 7, 4, 0.85);
     backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -153,34 +200,24 @@
 .modal-content {
     background-color: #0f0a06;
     border: 1px solid rgba(201, 147, 59, 0.3);
-    padding: 40px;
+    padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.125rem, 4vw, 2.5rem);
     width: 100%;
     max-width: 500px;
+    max-height: 90dvh;
+    overflow-y: auto;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
 
-.btn-outline-gold-menu {
-    background: #f9a200;
-    color: #000;
+.edit-section-title {
     font-family: 'Cinzel', serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    padding: 16px 36px;
-    border-radius: 2px;
-    border: 1px solid #ffb347;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.btn-outline-gold-menu:hover {
-    background-color: transparent;
     color: #f9a200;
-    border-color: #f9a200;
+    font-size: 0.8125rem;
+    letter-spacing: 0.22em;
+    margin: 0 0 24px 0;
 }
 
 .edit-group {
-    margin-bottom: 30px;
+    margin-bottom: 24px;
     display: flex;
     flex-direction: column;
 }
@@ -188,11 +225,11 @@
 .edit-group label {
     font-family: 'Cinzel', serif;
     color: #a09d98;
-    font-size: 10px;
+    font-size: 0.625rem;
     font-weight: 600;
-    letter-spacing: 2px;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .edit-group input,
@@ -202,7 +239,7 @@
     border-bottom: 1px solid rgba(201, 147, 59, 0.2);
     color: #f7f3ed;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 16px;
+    font-size: 0.9375rem;
     padding: 10px 0;
     outline: none;
     transition: border-color 0.3s ease;
@@ -242,7 +279,8 @@
 
 .edit-row {
     display: flex;
-    gap: 30px;
+    flex-direction: column;
+    gap: 0;
 }
 
 .edit-row .edit-group {
@@ -251,20 +289,22 @@
 
 .edit-actions {
     display: flex;
-    gap: 15px;
+    flex-direction: column;
+    gap: 12px;
     margin-top: 20px;
 }
 
 .btn-save-dish,
 .btn-cancel-dish {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    padding: 15px 30px;
+    padding: 14px 28px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    width: 100%;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .btn-save-dish {
@@ -287,39 +327,120 @@
     border-color: #f9a200;
 }
 
-.menu-btn-gold {
-    background: transparent;
-    text-align: center;
-    color: #f9a200;
-    font-family: 'Cinzel', serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    padding: 16px 36px;
-    border-radius: 2px;
-    border: 1px solid #ffb347;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    margin-bottom: 25px;
-}
-
-/* Mobile Responsiveness */
-@media (max-width: 768px) {
-    .menu-item-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
+/* ---------------- Mobile (481px–767px) ---------------- */
+@media (min-width: 481px) {
+    .menu-manager-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
     }
+
+    .menu-add-btn {
+        width: auto;
+        flex-shrink: 0;
+    }
+
+    .menu-item-row {
+        padding: 18px 20px;
+    }
+
     .item-controls {
-        width: 100%;
+        flex-direction: row;
+        align-items: center;
         justify-content: space-between;
     }
+
+    .item-actions {
+        display: flex;
+        width: auto;
+        gap: 8px;
+    }
+
+    .action-btn {
+        padding: 8px 14px;
+    }
+
     .edit-row {
-        flex-direction: column;
+        flex-direction: row;
+        gap: 24px;
+    }
+
+    .edit-actions {
+        flex-direction: row;
+        gap: 15px;
+    }
+
+    .btn-save-dish,
+    .btn-cancel-dish {
+        width: auto;
+    }
+}
+
+/* ---------------- Tablet (768px–1023px) ---------------- */
+@media (min-width: 768px) {
+    .menu-filter-tabs {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        gap: 12px;
+        margin-bottom: 36px;
+        padding-bottom: 0;
+    }
+
+    .menu-tab-btn {
+        padding: 12px 18px;
+    }
+
+    .menu-category-section {
+        margin-bottom: 48px;
+    }
+
+    .menu-items-wrapper {
         gap: 0;
     }
-    .modal-content {
-        width: 90%;
-        padding: 30px 20px;
+
+    .menu-item-row {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        padding: 22px 0;
+        border: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        background: transparent;
+    }
+
+    .item-controls {
+        width: auto;
+        padding-top: 0;
+        border-top: none;
+        justify-content: flex-end;
+        gap: 24px;
+        flex-shrink: 0;
+    }
+
+    .item-actions {
+        gap: 10px;
+    }
+
+    .action-btn {
+        padding: 8px 16px;
+    }
+
+    .edit-group {
+        margin-bottom: 30px;
+    }
+}
+
+/* ---------------- Small Laptop (1024px+) ---------------- */
+@media (min-width: 1024px) {
+    .item-controls {
+        gap: 32px;
+    }
+}
+
+/* ---------------- Large Desktop (1440px+) ---------------- */
+@media (min-width: 1440px) {
+    .menu-manager-container {
+        max-width: 1320px;
     }
 }

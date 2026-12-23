@@ -1,5 +1,25 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap');
 
+/* ---------------- Small Mobile Base (320px–480px) ---------------- */
+.nav-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    z-index: 98;
+    animation: navFadeIn 0.25s ease;
+}
+
+@keyframes navFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
 nav {
     width: 100%;
     position: fixed;
@@ -8,23 +28,36 @@ nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 18px 40px;
+    padding: 12px 16px;
     z-index: 100;
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
-    transition: all 0.4s ease;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0));
+    transition: padding 0.35s ease, border-color 0.35s ease;
 }
 
 .dark-nav {
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(243, 188, 105, 0.15);
+}
+
+/* Keep backdrop-filter off <nav> so position:fixed drawer is never clipped to header height */
+.dark-nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
     background: rgba(10, 8, 5, 0.95);
     backdrop-filter: blur(10px);
-    padding: 12px 40px;
-    border-bottom: 1px solid rgba(243, 188, 105, 0.15);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: -1;
+    pointer-events: none;
 }
 
 .nav-left-wrapper {
     display: flex;
     align-items: center;
     gap: 12px;
+    min-width: 0;
+    position: relative;
+    z-index: 102;
 }
 
 /* Brand Logo + Text */
@@ -33,21 +66,22 @@ nav {
     align-items: center;
     gap: 8px;
     text-decoration: none;
-    white-space: nowrap; /* Prevents logo text from breaking */
+    white-space: nowrap;
 }
 
 .logo-small {
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     object-fit: cover;
+    flex-shrink: 0;
 }
 
 .brand-title {
     font-family: 'Cinzel', serif;
-    font-size: 18px;
+    font-size: clamp(0.8125rem, 0.72rem + 0.4vw, 1.125rem);
     font-weight: 600;
-    letter-spacing: 2px;
+    letter-spacing: clamp(0.06em, 0.1em, 0.12em);
     color: #f5f5f5;
     display: flex;
     align-items: center;
@@ -56,68 +90,108 @@ nav {
 
 .brand-title .star {
     color: #f3bc69;
-    font-size: 13px;
+    font-size: 0.8125rem;
 }
 
+/* Mobile Slide-Out Navigation Drawer */
 nav ul {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100dvh;
+    width: min(84dvw, 18.5rem);
+    max-width: 100dvw;
+    background: rgba(10, 8, 5, 0.99);
     display: flex;
-    align-items: center;
-    gap: 22px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 4px;
+    padding: 84px 24px 32px;
     list-style: none;
+    z-index: 101;
+    border-right: 1px solid rgba(243, 188, 105, 0.22);
+    box-shadow: 12px 0 40px rgba(0, 0, 0, 0.65);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s ease;
+}
+
+nav ul.show-mobile-menu {
+    transform: translateX(0);
+    visibility: visible;
 }
 
 nav ul li {
-    white-space: nowrap; /* Forces links to stay on a single line */
+    white-space: nowrap;
 }
 
-nav ul li a, 
+nav ul li a,
 nav ul li span {
+    display: block;
     font-family: 'Cinzel', serif;
-    font-size: 11px;
-    letter-spacing: 1.5px;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
     color: #d8d8d8;
     text-transform: uppercase;
     cursor: pointer;
-    transition: color 0.3s ease;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(243, 188, 105, 0.08);
+    transition: color 0.25s ease;
 }
 
-nav ul li a:hover, 
+nav ul li a:hover,
 nav ul li span:hover {
     color: #f3bc69;
 }
 
+.nav-auth-item {
+    margin-top: 12px;
+}
+
+.nav-reserve-item {
+    margin-top: 18px;
+}
+
 .btn-reserve-nav {
-    display: inline-block;
+    display: block;
+    width: 100%;
+    text-align: center;
     background-color: #f9a200;
     color: #000000;
     font-family: 'Cinzel', serif;
-    font-size: 11px;
+    font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 1.5px;
-    padding: 8px 18px;
+    letter-spacing: 0.14em;
+    padding: 13px 18px;
     border-radius: 2px;
     text-decoration: none;
     text-transform: uppercase;
-    border: 1px solid #f9a200; /* Added initial border to match button color */
-    transition: all 0.3s ease;
+    border: 1px solid #f9a200;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
-/* Hover effect: Transparent background + Gold border + Gold text */
 .btn-reserve-nav:hover {
     background-color: transparent;
     color: #f9a200;
     border-color: #f9a200;
 }
 
-/* ---------------- Mobile Hamburger Icon Styles ---------------- */
+/* Mobile Hamburger Icon Button */
 .hamburger-icon {
-    display: none;
+    display: flex;
     flex-direction: column;
     justify-content: space-between;
     width: 24px;
     height: 18px;
+    padding: 0;
+    background: transparent;
+    border: none;
     cursor: pointer;
-    z-index: 101;
+    z-index: 103;
+    flex-shrink: 0;
 }
 
 .hamburger-icon span {
@@ -126,7 +200,8 @@ nav ul li span:hover {
     width: 100%;
     background-color: #f3bc69;
     border-radius: 2px;
-    transition: all 0.3s ease-in-out;
+    transition: transform 0.3s ease-in-out, opacity 0.25s ease-in-out;
+    transform-origin: center;
 }
 
 .hamburger-icon.active span:nth-child(1) {
@@ -141,151 +216,259 @@ nav ul li span:hover {
     transform: translateY(-8px) rotate(-45deg);
 }
 
-/* ---------------- Profile Container & Dropdown ---------------- */
+/* Profile Container & Dropdown (always visible cleanly inside mobile drawer) */
 .nav-profile-container {
     position: relative;
-    display: inline-block;
-    padding: 5px 0; /* Creates an invisible bridge to keep dropdown open on hover */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
 }
 
 .nav-avatar {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 35px;
-    height: 35px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
+    background: transparent;
     border: 1px solid rgba(243, 188, 105, 0.5);
-    color: #f3bc69 !important;
-    font-family: 'Playfair Display', serif !important;
-    font-size: 18px !important;
-    text-decoration: none;
+    color: #f3bc69;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.0625rem;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-.nav-profile-container:hover .nav-avatar {
-    background: rgba(243, 188, 105, 0.1);
+.nav-profile-container:hover .nav-avatar,
+.nav-avatar:focus-visible {
+    background: rgba(243, 188, 105, 0.12);
     border-color: #f3bc69;
+    outline: none;
 }
 
-/* The Dropdown Box */
 .nav-dropdown {
-    position: absolute;
-    top: 100%;
-    right: 50%;
-    transform: translateX(50%); /* Centers the dropdown right below the avatar */
-    background: #0f0a06; /* Solid dark background */
-    border: 1px solid rgba(243, 188, 105, 0.2);
-    min-width: 140px;
+    position: static;
+    width: 100%;
+    background: transparent;
+    border: none;
+    box-shadow: none;
     display: flex;
     flex-direction: column;
-    z-index: 1000;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-    padding: 8px 0;
+    align-items: stretch;
+    padding: 0;
 }
 
-/* Dropdown Links */
-.nav-dropdown a, 
-.nav-dropdown span {
+.nav-dropdown a,
+.nav-dropdown-signout {
+    display: block;
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(243, 188, 105, 0.08);
     font-family: 'Cinzel', serif;
-    font-size: 10px !important;
+    font-size: 0.6875rem;
     color: #d8d8d8;
     text-transform: uppercase;
-    letter-spacing: 2px;
-    padding: 12px 20px;
+    letter-spacing: 0.16em;
+    padding: 11px 0;
     text-decoration: none;
     cursor: pointer;
-    transition: all 0.3s ease;
-    text-align: center;
+    text-align: left;
+    transition: color 0.25s ease, background-color 0.25s ease;
 }
 
-.nav-dropdown a:hover, 
-.nav-dropdown span:hover {
-    background: rgba(243, 188, 105, 0.1);
+.nav-dropdown a:hover,
+.nav-dropdown-signout:hover {
     color: #f9a200;
 }
 
-/* Mobile adjustments for dropdown */
-@media (max-width: 650px) {
-    .nav-dropdown {
-        position: relative;
-        top: 0;
-        right: 0;
-        transform: none;
-        background: transparent;
-        border: none;
-        box-shadow: none;
-        align-items: flex-start;
-        padding-left: 10px;
+/* ---------------- Mobile (481px–767px) ---------------- */
+@media (min-width: 481px) {
+    nav {
+        padding: 14px 20px;
     }
-    .nav-dropdown a, .nav-dropdown span {
-        text-align: left;
-        padding: 10px 0;
+
+    .dark-nav {
+        padding: 12px 20px;
+    }
+
+    .logo-small {
+        width: 34px;
+        height: 34px;
     }
 }
 
-/* ------------ Tablet Specific Sizing (1024px to 651px) ------------------*/
-@media (max-width: 1024px) and (min-width: 651px) {
+/* ---------------- Tablet (768px–1023px) ---------------- */
+@media (min-width: 768px) {
+    .nav-backdrop {
+        display: none;
+    }
+
     nav {
-        padding: 15px 20px;
-        font-size: 10px !important;
+        padding: 15px 24px;
     }
 
-    .brand-title {
-        font-size: 15px;
-        letter-spacing: 1px;
-    }
-
-    nav ul {
-        gap: 12px; /* Tightens space between items so everything fits on 1 line */
-    }
-
-    nav ul li a, 
-    nav ul li span {
-        font-size: 10px;
-        letter-spacing: 1px;
-    }
-
-    .btn-reserve-nav {
-        padding: 6px 12px;
-        font-size: 10px !important;
-    }
-}
-
-/* ------------ Mobile Phones Only (650px and below) ------------------*/
-@media (max-width: 650px) {
-    nav {
-        padding: 12px 18px;
+    .dark-nav {
+        padding: 12px 24px;
     }
 
     .hamburger-icon {
-        display: flex; /* Hamburger on left for phone screen sizes */
+        display: none;
+    }
+
+    .logo-small {
+        width: 36px;
+        height: 36px;
     }
 
     nav ul {
-        position: fixed;
-        top: 0;
-        left: -260px;
-        bottom: 0;
-        background: rgba(10, 8, 5, 0.98);
-        backdrop-filter: blur(12px);
-        width: 260px;
-        flex-direction: column;
-        justify-content: center;
-        gap: 25px;
-        z-index: 99;
-        transition: left 0.4s ease;
-        padding-left: 30px;
-        border-right: 1px solid rgba(243, 188, 105, 0.2);
+        position: static;
+        height: auto;
+        width: auto;
+        max-width: none;
+        background: transparent;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-end;
+        gap: clamp(0.75rem, 1.4vw, 1.25rem);
+        padding: 0;
+        border-right: none;
+        box-shadow: none;
+        overflow: visible;
+        transform: none;
+        visibility: visible;
     }
 
-    nav ul.show-mobile-menu {
-        left: 0;
+    nav ul li a,
+    nav ul li span {
+        display: inline-block;
+        padding: 0;
+        border-bottom: none;
+        font-size: 0.625rem;
+        letter-spacing: 0.09em;
     }
 
-    .brand-title {
-        font-size: 14px;
-        letter-spacing: 1px;
+    .nav-auth-item,
+    .nav-reserve-item {
+        margin-top: 0;
+    }
+
+    .btn-reserve-nav {
+        display: inline-block;
+        width: auto;
+        padding: 7px 13px;
+        font-size: 0.625rem;
+        letter-spacing: 0.09em;
+    }
+
+    .nav-profile-container {
+        display: inline-block;
+        width: auto;
+        padding: 5px 0;
+    }
+
+    .nav-dropdown {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        min-width: 148px;
+        background: #0f0a06;
+        border: 1px solid rgba(243, 188, 105, 0.22);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+        padding: 6px 0;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-6px);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    .nav-dropdown.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-dropdown a,
+    .nav-dropdown-signout {
+        padding: 11px 18px;
+        border-bottom: none;
+        font-size: 0.625rem;
+        text-align: center;
+    }
+
+    .nav-dropdown a:hover,
+    .nav-dropdown-signout:hover {
+        background: rgba(243, 188, 105, 0.1);
+    }
+}
+
+/* ---------------- Small Laptop (1024px–1199px) ---------------- */
+@media (min-width: 1024px) {
+    nav {
+        padding: 18px 36px;
+    }
+
+    .dark-nav {
+        padding: 12px 36px;
+    }
+
+    nav ul {
+        gap: 20px;
+    }
+
+    nav ul li a,
+    nav ul li span {
+        font-size: 0.6875rem;
+        letter-spacing: 0.13em;
+    }
+
+    .btn-reserve-nav {
+        padding: 8px 18px;
+        font-size: 0.6875rem;
+        letter-spacing: 0.13em;
+    }
+}
+
+/* ---------------- Laptop (1200px–1439px) ---------------- */
+@media (min-width: 1200px) {
+    nav {
+        padding: 18px 40px;
+    }
+
+    .dark-nav {
+        padding: 12px 40px;
+    }
+
+    nav ul {
+        gap: 22px;
+    }
+}
+
+/* ---------------- Large Desktop (1440px+) ---------------- */
+@media (min-width: 1440px) {
+    nav {
+        padding: 20px 60px;
+    }
+
+    .dark-nav {
+        padding: 14px 60px;
+    }
+
+    nav ul {
+        gap: 28px;
+    }
+}
+
+/* ---------------- Ultra-Wide Desktop (1920px+) ---------------- */
+@media (min-width: 1920px) {
+    nav {
+        padding: 22px 96px;
+    }
+
+    .dark-nav {
+        padding: 14px 96px;
     }
 }
